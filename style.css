@@ -161,3 +161,8 @@ footer .footer-brand img{display:block;width:112px;height:auto;max-width:100%}
  .page-index .home-hero .hero-photo { clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); }
  .page-index .home-hero .hero-photo img { height: 300px; }
 }
+
+/* V17: homepage only, wider framing and shorter photo. Preserve diagonal container. */
+.page-index .home-hero .hero-photo img { height: auto; aspect-ratio: 990 / 680; object-fit: contain; object-position: center; transform: none; }
+.page-index .home-hero .hero-photo img:hover { transform: none; }
+@media (max-width: 800px) { .page-index .home-hero .hero-photo img { height: auto; aspect-ratio: 990 / 680; } }
