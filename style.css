@@ -62,3 +62,14 @@ footer .footer-brand img{display:block;width:112px;height:auto;max-width:100%}
   .section-heading { flex-wrap: wrap; }
   .membership-layout h1, .intro h1 { font-size: clamp(36px, 10vw, 54px); overflow-wrap: anywhere; }
 }
+
+/* V7: center affiliation heading and playback control together */
+.logos .logo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+}
+.logos .logo-heading h2 { margin: 0; }
+.logos .logo-heading .logo-toggle { flex: 0 0 32px; margin: 0; }
