@@ -162,7 +162,9 @@ footer .footer-brand img{display:block;width:112px;height:auto;max-width:100%}
  .page-index .home-hero .hero-photo img { height: 300px; }
 }
 
-/* V17: homepage only, wider framing and shorter photo. Preserve diagonal container. */
-.page-index .home-hero .hero-photo img { height: auto; aspect-ratio: 990 / 680; object-fit: contain; object-position: center; transform: none; }
+/* V18: full-height homepage photo, retaining diagonal clipping. */
+.page-index .home-hero .hero-photo { align-self: stretch; position: relative; min-height: 0; }
+.page-index .home-hero .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transform: none; }
 .page-index .home-hero .hero-photo img:hover { transform: none; }
-@media (max-width: 800px) { .page-index .home-hero .hero-photo img { height: auto; aspect-ratio: 990 / 680; } }
+@media (min-width: 801px) { .page-index .home-hero { min-height: clamp(390px, 40vw, 600px); } }
+@media (max-width: 800px) { .page-index .home-hero .hero-photo { aspect-ratio: 990 / 680; } }
