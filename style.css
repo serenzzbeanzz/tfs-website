@@ -82,7 +82,7 @@ footer .footer-brand img{display:block;width:112px;height:auto;max-width:100%}
 .logos .logo-toggle.is-paused .logo-control-symbol { border-top-width: 4px; border-bottom-width: 4px; border-left-width: 7px; }
 
 /* V9: preserve all four faces, including on narrow screens. */
-.home-hero .hero-photo img { object-fit: contain; object-position: center; clip-path: none; height: auto; display: block; }
+.home-hero .hero-photo img { object-fit: cover; object-position: center; display: block; }
 .home-hero .hero-photo { background: var(--deep); }
 .logos .logo-heading .logo-toggle { width: 18px; height: 18px; flex-basis: 18px; }
 .logos .logo-control-symbol { width: 5px; height: 7px; border-left-width: 1.5px; border-right-width: 1.5px; }
@@ -125,4 +125,31 @@ footer .footer-brand img{display:block;width:112px;height:auto;max-width:100%}
   .home-recent-event .text-link { display: inline-flex; align-items: center; min-height: 44px; }
   .mailing-art::before { width: 65vw; right: -30%; top: 12%; }
   .mailing-art::after { width: 85vw; right: -40%; bottom: -8%; }
+}
+
+/* V15: consistent interior photo banners; homepage stays untouched. */
+.hero:is(.about-hero, .event-hero, .program-hero) {
+  grid-template-columns: 1.15fr .85fr;
+  min-height: clamp(300px, 28vw, 390px);
+}
+.hero:is(.about-hero, .event-hero, .program-hero) > div:first-child {
+  padding: 32px 4vw 32px 0;
+}
+.hero:is(.about-hero, .event-hero, .program-hero) h1 {
+  font-size: clamp(48px, 5.2vw, 76px);
+}
+.hero:is(.about-hero, .event-hero, .program-hero) p { margin-bottom: 0; }
+.hero:is(.about-hero, .event-hero, .program-hero) .hero-photo img {
+  height: clamp(300px, 28vw, 390px);
+}
+.hero.program-hero { background: var(--mint); }
+@media (max-width: 800px) {
+  .hero:is(.about-hero, .event-hero, .program-hero) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    grid-template-rows: minmax(230px, auto) 250px;
+  }
+  .hero:is(.about-hero, .event-hero, .program-hero) > div:first-child { padding: 30px 24px; }
+  .hero:is(.about-hero, .event-hero, .program-hero) h1 { font-size: clamp(36px, 8vw, 58px); }
+  .hero:is(.about-hero, .event-hero, .program-hero) .hero-photo img { height: 250px; }
 }
