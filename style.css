@@ -73,3 +73,10 @@ footer .footer-brand img{display:block;width:112px;height:auto;max-width:100%}
 }
 .logos .logo-heading h2 { margin: 0; }
 .logos .logo-heading .logo-toggle { flex: 0 0 32px; margin: 0; }
+
+/* V8: homepage photo framing and compact playback control */
+.home-hero .hero-photo img { object-position: 50% 30%; }
+.logos .logo-heading .logo-toggle { width: 23px; height: 23px; flex: 0 0 23px; position: relative; }
+.logos .logo-heading .logo-toggle::before { content: ''; position: absolute; inset: -10px; }
+.logos .logo-control-symbol { width: 7px; height: 9px; border-left-width: 2px; border-right-width: 2px; }
+.logos .logo-toggle.is-paused .logo-control-symbol { border-top-width: 4px; border-bottom-width: 4px; border-left-width: 7px; }
